@@ -22,17 +22,17 @@ export const validateCandidate = [
     .withMessage('Must be a valid email address')
     .normalizeEmail(),
   body('phone')
-    .optional()
     .trim()
-    .matches(
-      /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,9}$/,
-    )
-    .withMessage('Must be a valid phone number'),
+    .notEmpty()
+    .withMessage('Phone number is required')
+    .matches(/^\+?[1-9]\d{1,14}$/)
+    .withMessage('Phone number must be in E.164 format (e.g., +1234567890). It should start with + followed by country code and number, with 1-15 digits total'),
   body('address')
-    .optional()
     .trim()
-    .isLength({ max: 200 })
-    .withMessage('Address must not exceed 200 characters'),
+    .notEmpty()
+    .withMessage('Address is required')
+    .isLength({ min: 5, max: 200 })
+    .withMessage('Address must be between 5 and 200 characters'),
   body('education')
     .optional()
     .isArray()

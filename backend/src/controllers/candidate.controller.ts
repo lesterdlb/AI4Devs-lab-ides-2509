@@ -1,4 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
+import fs from 'fs';
+import path from 'path';
 import { CandidateService } from '../services/candidate.service';
 import {
   CreateCandidateDTO,
@@ -45,6 +47,14 @@ export class CandidateController {
     try {
       const candidateData: CreateCandidateDTO = req.body;
 
+      // Check if CV file is provided
+      if (!req.file) {
+        return res.status(400).json({
+          success: false,
+          message: 'CV file is required',
+        });
+      }
+
       // Check if email already exists
       const emailExists = await candidateService.checkEmailExists(
         candidateData.email,
@@ -56,12 +66,9 @@ export class CandidateController {
         });
       }
 
-      console.log('Request Body:', candidateData);
-      const cvFilePath = req.file ? req.file.path : undefined;
-      console.log('CV File Path:', cvFilePath);
       const candidate = await candidateService.createCandidate(
         candidateData,
-        cvFilePath,
+        req.file.path,
       );
 
       res.status(201).json({
@@ -77,7 +84,14 @@ export class CandidateController {
   async updateCandidate(req: Request, res: Response, next: NextFunction) {
     try {
       const id = parseInt(req.params.id);
-      const updateData: UpdateCandidateDTO = req.body;
+
+      // Extract only allowed fields from request body
+      const updateData: UpdateCandidateDTO = {};
+      if (req.body.firstName) updateData.firstName = req.body.firstName;
+      if (req.body.lastName) updateData.lastName = req.body.lastName;
+      if (req.body.email) updateData.email = req.body.email;
+      if (req.body.phone) updateData.phone = req.body.phone;
+      if (req.body.address) updateData.address = req.body.address;
 
       // Check if candidate exists
       const existingCandidate = await candidateService.getCandidateById(id);
@@ -104,6 +118,16 @@ export class CandidateController {
 
       // Handle CV file update if provided
       if (req.file) {
+        // Delete old CV file if it exists
+        if (existingCandidate.cvFilePath) {
+          const oldFilePath = path.join(
+            process.cwd(),
+            existingCandidate.cvFilePath,
+          );
+          if (fs.existsSync(oldFilePath)) {
+            fs.unlinkSync(oldFilePath);
+          }
+        }
         updateData.cvFilePath = req.file.path;
       }
 
@@ -130,6 +154,15 @@ export class CandidateController {
           success: false,
           message: 'Candidate not found',
         });
+      }
+
+      // Delete CV file if it exists
+      if (existingCandidate.cvFilePath) {
+        const filePath = existingCandidate.cvFilePath;
+        console.log('Deleting file:', filePath);
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
+        }
       }
 
       await candidateService.deleteCandidate(id);

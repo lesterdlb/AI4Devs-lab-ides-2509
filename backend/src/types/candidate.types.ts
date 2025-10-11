@@ -2,8 +2,8 @@ export interface CreateCandidateDTO {
   firstName: string;
   lastName: string;
   email: string;
-  phone?: string;
-  address?: string;
+  phone: string;
+  address: string;
   education?: EducationDTO[];
   workExperience?: WorkExperienceDTO[];
 }

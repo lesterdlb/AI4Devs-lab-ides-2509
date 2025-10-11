@@ -3,7 +3,9 @@ import express from 'express';
 import { PrismaClient } from '@prisma/client';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import swaggerUi from 'swagger-ui-express';
 import candidateRoutes from './routes/candidate.routes';
+import { swaggerSpec } from './config/swagger.config';
 
 dotenv.config();
 const prisma = new PrismaClient();
@@ -21,11 +23,14 @@ app.use(express.urlencoded({ extended: true }));
 // Serve uploaded files statically
 app.use('/uploads', express.static('uploads'));
 
-// Routes
-app.get('/', (req, res) => {
-  res.send('Hola LTI!');
-});
+// Swagger UI - Main page
+app.use('/', swaggerUi.serve);
+app.get('/', swaggerUi.setup(swaggerSpec, {
+  customCss: '.swagger-ui .topbar { display: none }',
+  customSiteTitle: 'LTI API Documentation',
+}));
 
+// API Routes
 app.use('/api/candidates', candidateRoutes);
 
 // Error handling middleware

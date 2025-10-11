@@ -29,13 +29,13 @@ export class CandidateService {
     });
   }
 
-  async createCandidate(data: CreateCandidateDTO, cvFilePath?: string) {
+  async createCandidate(data: CreateCandidateDTO, cvFilePath: string) {
     const { education, workExperience, ...candidateData } = data;
 
     return await prisma.candidate.create({
       data: {
         ...candidateData,
-        cvFilePath: cvFilePath || null,
+        cvFilePath: cvFilePath,
         education: education
           ? {
               create: education.map((edu) => ({

@@ -24,9 +24,9 @@ model Candidate {
   firstName       String
   lastName        String
   email           String    @unique
-  phone           String?
-  address         String?
-  cvFilePath      String?
+  phone           String
+  address         String
+  cvFilePath      String
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   education       Education[]

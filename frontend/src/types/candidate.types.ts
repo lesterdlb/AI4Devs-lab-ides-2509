@@ -3,9 +3,9 @@ export interface Candidate {
   firstName: string;
   lastName: string;
   email: string;
-  phone?: string;
-  address?: string;
-  cvFilePath?: string;
+  phone: string;
+  address: string;
+  cvFilePath: string;
   createdAt: string;
   updatedAt: string;
   education: Education[];
@@ -33,13 +33,30 @@ export interface WorkExperience {
   current: boolean;
 }
 
+export interface EducationEntry {
+  institution: string;
+  degree: string;
+  fieldOfStudy: string;
+  startDate: string;
+  endDate: string;
+}
+
+export interface WorkExperienceEntry {
+  company: string;
+  position: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  current: boolean;
+}
+
 export interface CreateCandidateData {
   firstName: string;
   lastName: string;
   email: string;
-  phone?: string;
-  address?: string;
-  education?: Omit<Education, 'id' | 'candidateId'>[];
-  workExperience?: Omit<WorkExperience, 'id' | 'candidateId'>[];
-  cv?: File;
+  phone: string;
+  address: string;
+  education: EducationEntry[];
+  workExperience: WorkExperienceEntry[];
+  cv: File;
 }
