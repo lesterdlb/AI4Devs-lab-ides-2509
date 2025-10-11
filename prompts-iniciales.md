@@ -224,3 +224,29 @@ Please review:
     - Recommendations for any missing functionality
 
 Focus on verifying that all functional requirements, validation rules, UI/UX requirements, and technical specifications from the user story have been properly implemented.
+
+# Prompt # 11
+
+### Prompt:
+
+The candidate list page displays a link to view the uploaded CV PDF file, but clicking it results in an error:
+
+"Cannot GET //Users/lesterdlb/dev/AI4Devs/AI4Devs-lab-ides-2509/backend/uploads/cv-[ID].pdf"
+
+Fix this issue by:
+
+1. Analyzing the current PDF link generation in the frontend (candidate list page)
+2. Reviewing the backend static file serving configuration for the uploads directory
+3. Fixing the URL construction - the double slash "//" and absolute path suggest incorrect path handling
+4. Ensure the backend properly serves static files from the uploads directory
+5. Update the frontend to generate the correct relative or absolute URL to access the PDF files
+6. Test that clicking the CV link properly opens/downloads the PDF file
+
+The solution should handle:
+
+-   Correct URL path construction (avoiding double slashes and absolute file system paths)
+-   Proper static file middleware configuration in the backend
+-   CORS configuration if needed for file access
+-   Both development and production environments
+
+Make sure the PDF files are accessible through a proper HTTP endpoint.

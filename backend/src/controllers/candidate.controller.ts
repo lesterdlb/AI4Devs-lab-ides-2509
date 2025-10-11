@@ -66,9 +66,12 @@ export class CandidateController {
         });
       }
 
+      // Store relative path instead of absolute path
+      const relativePath = path.relative(process.cwd(), req.file.path);
+
       const candidate = await candidateService.createCandidate(
         candidateData,
-        req.file.path,
+        relativePath,
       );
 
       res.status(201).json({
@@ -128,7 +131,8 @@ export class CandidateController {
             fs.unlinkSync(oldFilePath);
           }
         }
-        updateData.cvFilePath = req.file.path;
+        // Store relative path instead of absolute path
+        updateData.cvFilePath = path.relative(process.cwd(), req.file.path);
       }
 
       const candidate = await candidateService.updateCandidate(id, updateData);
@@ -158,7 +162,7 @@ export class CandidateController {
 
       // Delete CV file if it exists
       if (existingCandidate.cvFilePath) {
-        const filePath = existingCandidate.cvFilePath;
+        const filePath = path.join(process.cwd(), existingCandidate.cvFilePath);
         console.log('Deleting file:', filePath);
         if (fs.existsSync(filePath)) {
           fs.unlinkSync(filePath);

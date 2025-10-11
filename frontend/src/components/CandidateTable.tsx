@@ -75,7 +75,7 @@ const CandidateTable: React.FC<CandidateTableProps> = ({ candidates, onDelete })
                   <td className="text-center">
                     {candidate.cvFilePath ? (
                       <a
-                        href={`http://localhost:3010/${candidate.cvFilePath}`}
+                        href={`${process.env.REACT_APP_API_URL?.replace('/api', '') || 'http://localhost:3010'}/${candidate.cvFilePath}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-sm btn-outline-primary"
