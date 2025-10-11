@@ -175,3 +175,52 @@ Update the candidate creation form in the React frontend to match the API requir
 6. Update the form submission logic to send the data in the correct format expected by the API
 
 The UI should be intuitive, allowing users to easily add or remove entries as needed.
+
+# Prompt # 9
+
+### Prompt:
+
+Improve the frontend styling by implementing Bootstrap 5:
+
+1. Install and integrate Bootstrap 5 into the React application
+2. Refactor all forms, buttons, tables, and UI components to use Bootstrap 5 classes and components
+3. Create a professional, clean, and modern design using Bootstrap's utility classes
+4. Significantly reduce the amount of custom CSS code:
+
+    - Replace custom CSS with Bootstrap utility classes wherever possible
+    - Keep only essential custom CSS for specific brand styling or unique requirements
+    - Make the CSS more compact and maintainable
+
+5. Ensure the application is fully responsive using Bootstrap's grid system
+6. Apply consistent spacing, typography, and color scheme throughout the application
+7. Use Bootstrap components for:
+    - Forms (form-control, form-label, etc.)
+    - Buttons (btn, btn-primary, etc.)
+    - Cards/containers
+    - Navigation
+    - Tables
+    - Alerts/notifications
+
+The goal is to have a professional-looking interface with minimal custom CSS by leveraging Bootstrap 5's built-in classes and components.
+
+# Prompt # 10
+
+### Prompt:
+
+Analyze the codebase and compare it against the user story requirements in @user story.md.
+
+Please review:
+
+1. Read and understand all acceptance criteria and requirements from the user story document
+2. Examine the current implementation in the codebase (backend API, frontend, database schema)
+3. Create a comprehensive checklist comparing each requirement from the user story against what has been implemented
+4. Identify:
+    - Completed objectives
+    - Partially completed objectives (with details on what's missing)
+    - Pending/incomplete objectives
+5. Provide a summary report indicating:
+    - Overall completion percentage
+    - Any gaps or discrepancies between the user story and the implementation
+    - Recommendations for any missing functionality
+
+Focus on verifying that all functional requirements, validation rules, UI/UX requirements, and technical specifications from the user story have been properly implemented.
