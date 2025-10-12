@@ -2,9 +2,9 @@ import { Router } from 'express';
 import { CandidateController } from '../controllers/candidate.controller';
 import { uploadCV } from '../middleware/upload.middleware';
 import { parseJsonFields } from '../middleware/parse-json.middleware';
+import { validateDTO } from '../middleware/class-validator.middleware';
+import { CreateCandidateDTO, UpdateCandidateDTO } from '../dto/candidate.dto';
 import {
-  validateCandidate,
-  validateUpdateCandidate,
   validateCandidateId,
   handleValidationErrors,
 } from '../middleware/validation.middleware';
@@ -33,10 +33,7 @@ const candidateController = new CandidateController();
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.get(
-  '/',
-  candidateController.getAllCandidates.bind(candidateController)
-);
+router.get('/', candidateController.getAllCandidates.bind(candidateController));
 
 /**
  * @swagger
@@ -83,7 +80,7 @@ router.get(
   '/:id',
   validateCandidateId,
   handleValidationErrors,
-  candidateController.getCandidateById.bind(candidateController)
+  candidateController.getCandidateById.bind(candidateController),
 );
 
 /**
@@ -132,9 +129,8 @@ router.post(
   '/',
   uploadCV.single('cv'),
   parseJsonFields(['education', 'workExperience']),
-  validateCandidate,
-  handleValidationErrors,
-  candidateController.createCandidate.bind(candidateController)
+  validateDTO(CreateCandidateDTO),
+  candidateController.createCandidate.bind(candidateController),
 );
 
 /**
@@ -196,10 +192,10 @@ router.post(
 router.put(
   '/:id',
   validateCandidateId,
-  uploadCV.single('cv'),
-  validateUpdateCandidate,
   handleValidationErrors,
-  candidateController.updateCandidate.bind(candidateController)
+  uploadCV.single('cv'),
+  validateDTO(UpdateCandidateDTO),
+  candidateController.updateCandidate.bind(candidateController),
 );
 
 /**
@@ -254,7 +250,7 @@ router.delete(
   '/:id',
   validateCandidateId,
   handleValidationErrors,
-  candidateController.deleteCandidate.bind(candidateController)
+  candidateController.deleteCandidate.bind(candidateController),
 );
 
 export default router;

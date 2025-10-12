@@ -2,15 +2,17 @@ import { Request, Response, NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { CandidateService } from '../services/candidate.service';
+import { CreateCandidateDTO, UpdateCandidateDTO } from '../dto/candidate.dto';
 import {
-  CreateCandidateDTO,
-  UpdateCandidateDTO,
-} from '../types/candidate.types';
+  NotFoundError,
+  ValidationError,
+  ConflictError,
+} from '../errors/AppError';
 
 const candidateService = new CandidateService();
 
 export class CandidateController {
-  async getAllCandidates(req: Request, res: Response, next: NextFunction) {
+  async getAllCandidates(_req: Request, res: Response, next: NextFunction) {
     try {
       const candidates = await candidateService.getAllCandidates();
       res.json({
@@ -28,10 +30,7 @@ export class CandidateController {
       const candidate = await candidateService.getCandidateById(id);
 
       if (!candidate) {
-        return res.status(404).json({
-          success: false,
-          message: 'Candidate not found',
-        });
+        throw new NotFoundError('Candidate');
       }
 
       res.json({
@@ -49,10 +48,7 @@ export class CandidateController {
 
       // Check if CV file is provided
       if (!req.file) {
-        return res.status(400).json({
-          success: false,
-          message: 'CV file is required',
-        });
+        throw new ValidationError('CV file is required');
       }
 
       // Check if email already exists
@@ -60,10 +56,7 @@ export class CandidateController {
         candidateData.email,
       );
       if (emailExists) {
-        return res.status(400).json({
-          success: false,
-          message: 'Email already registered',
-        });
+        throw new ConflictError('Email already registered');
       }
 
       // Store relative path instead of absolute path
@@ -99,10 +92,7 @@ export class CandidateController {
       // Check if candidate exists
       const existingCandidate = await candidateService.getCandidateById(id);
       if (!existingCandidate) {
-        return res.status(404).json({
-          success: false,
-          message: 'Candidate not found',
-        });
+        throw new NotFoundError('Candidate');
       }
 
       // Check if email is being changed and if it already exists
@@ -112,10 +102,7 @@ export class CandidateController {
           id,
         );
         if (emailExists) {
-          return res.status(400).json({
-            success: false,
-            message: 'Email already registered',
-          });
+          throw new ConflictError('Email already registered');
         }
       }
 
@@ -154,10 +141,7 @@ export class CandidateController {
       // Check if candidate exists
       const existingCandidate = await candidateService.getCandidateById(id);
       if (!existingCandidate) {
-        return res.status(404).json({
-          success: false,
-          message: 'Candidate not found',
-        });
+        throw new NotFoundError('Candidate');
       }
 
       // Delete CV file if it exists

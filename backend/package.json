@@ -18,11 +18,15 @@
     "license": "ISC",
     "dependencies": {
         "@prisma/client": "^5.13.0",
+        "class-transformer": "^0.5.1",
+        "class-validator": "^0.14.2",
+        "class-validator-jsonschema": "^5.1.0",
         "cors": "^2.8.5",
         "dotenv": "^16.4.5",
         "express": "^4.19.2",
         "express-validator": "^7.2.1",
         "multer": "^2.0.2",
+        "reflect-metadata": "^0.2.2",
         "swagger-jsdoc": "^6.2.8",
         "swagger-ui-express": "^5.0.0"
     },

@@ -1,10 +1,5 @@
-import { PrismaClient } from '@prisma/client';
-import {
-  CreateCandidateDTO,
-  UpdateCandidateDTO,
-} from '../types/candidate.types';
-
-const prisma = new PrismaClient();
+import prisma from '../config/database';
+import { CreateCandidateDTO, UpdateCandidateDTO } from '../dto/candidate.dto';
 
 export class CandidateService {
   async getAllCandidates() {

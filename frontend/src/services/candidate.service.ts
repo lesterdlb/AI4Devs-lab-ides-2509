@@ -39,7 +39,7 @@ export const candidateService = {
 			formData,
 			{
 				headers: {
-					'Content-Type': 'multipart/form-data',
+					'Content-Type': undefined,
 				},
 			}
 		);
@@ -62,7 +62,7 @@ export const candidateService = {
 			formData,
 			{
 				headers: {
-					'Content-Type': 'multipart/form-data',
+					'Content-Type': undefined,
 				},
 			}
 		);

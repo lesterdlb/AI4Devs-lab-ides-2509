@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 
 export const parseJsonFields = (fields: string[]) => {
   return (req: Request, res: Response, next: NextFunction) => {
-    fields.forEach((field) => {
+    for (const field of fields) {
       if (req.body[field]) {
         try {
           if (typeof req.body[field] === 'string') {
@@ -15,7 +15,8 @@ export const parseJsonFields = (fields: string[]) => {
           });
         }
       }
-    });
+    }
+
     next();
   };
 };

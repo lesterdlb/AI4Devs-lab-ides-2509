@@ -21,7 +21,9 @@ async function fixCvPaths() {
           data: { cvFilePath: relativePath },
         });
 
-        console.log(`Updated candidate ${candidate.id}: ${candidate.cvFilePath} -> ${relativePath}`);
+        console.log(
+          `Updated candidate ${candidate.id}: ${candidate.cvFilePath} -> ${relativePath}`,
+        );
         updated++;
       }
     }
